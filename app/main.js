@@ -85,7 +85,12 @@ function render() {
     if (!found) {
       app.innerHTML = missing();
     } else {
-      const others = deals.filter((d) => d.category === found.category && d.id !== found.id).slice(0, 3);
+      // Best discounts first, so the deals a shopper sees next are the strongest
+      // in this category, not just the ones listed first in the data.
+      const others = [...deals]
+        .filter((d) => d.category === found.category && d.id !== found.id)
+        .sort(SORTS.discount)
+        .slice(0, 3);
       app.innerHTML = dealPage(found, others);
     }
   } else if (newLows) {
